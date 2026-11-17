@@ -53,7 +53,9 @@ class MemberController extends Controller
      */
     public function show(string $id)
     {
-        return "MemberController@store, id: {$id}";
+        $member = Member::with(['loans.loanItems.book', 'loans.user'])->findOrFail($id);
+
+        return view('members.show', compact('member'));
     }
 
     /**
