@@ -39,6 +39,8 @@
                     <td>
                         <a href="{{ route('members.edit', $member['id']) }}">Edit</a>
                         |
+                        <a href="{{ route('members.show', $member['id']) }}">Detail</a>
+                        |
                         <form style="display:inline" action="{{ route('members.destroy', $member['id']) }}" method="POST">
                             @csrf
                             @method('DELETE')
