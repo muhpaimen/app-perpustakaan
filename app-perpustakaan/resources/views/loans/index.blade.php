@@ -34,7 +34,17 @@
                     </td>
                     <td>{{ $loan['tanggal_pinjam'] }}</td>
                     <td>{{ $loan['tanggal_kembali'] }}</td>
-                    <td>{{ ucfirst($loan['status']) }}</td>
+
+                    @if ($loan['status'] == 'dipinjam')
+                        <td><span class="alert-whathe"> {{ ucfirst($loan['status']) }} </span></td>
+                    @endif
+                    @if ($loan['status'] == 'dikembalikan' && ($loan['tanggal_dikembalikan'] <= $loan['tanggal_kembali']))
+                        <td><span class="alert-success"> {{ ucfirst($loan['status']) }} </span></td>
+                    @endif
+                    @if (($loan['status'] == 'dikembalikan') && ($loan['tanggal_dikembalikan'] >= $loan['tanggal_kembali']))
+                        <td><span class="alert-hayoyo"> Terlambat </span></td>
+                    @endif
+                    
                     <td>
                         <a href="{{ route('loans.show', $loan['id']) }}">Detail</a>
                         |
@@ -45,6 +55,13 @@
                             @method('DELETE')
                             <button type="submit">Hapus</button>
                         </form>
+                        @if ($loan['status'] == 'dipinjam')
+                            <form class="inline" action="{{ route('loans.kembalikan', $loan['id']) }}" method="post">
+                                @csrf
+                                @method('PUT')
+                                <button type="submit">Kembalikan</button>
+                            </form>
+                        @endif
                     </td>
                 </tr>
             @empty

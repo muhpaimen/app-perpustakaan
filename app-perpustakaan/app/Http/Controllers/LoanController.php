@@ -115,6 +115,16 @@ class LoanController extends Controller
 
     public function kembalikan(string $id)
     {
-        return "LoanController@kembalikan, id: {$id}";
+        $loan = Loan::findOrFail($id);
+        $updater = [
+            'status' => 'dikembalikan',
+            'tanggal_dikembalikan' => now()->toDateString()
+        ];
+
+        $loan->update($updater);
+
+        return redirect()->route('loans.index')
+            ->with('success', 'Buku dikembalikan');
+
     }
 }
