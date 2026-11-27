@@ -38,10 +38,10 @@
                     @if ($loan['status'] == 'dipinjam')
                         <td><span class="alert-whathe"> {{ ucfirst($loan['status']) }} </span></td>
                     @endif
-                    @if ($loan['status'] == 'dikembalikan' && ($loan['tanggal_dikembalikan'] <= $loan['tanggal_kembali']))
+                    @if ($loan['status'] == 'dikembalikan')
                         <td><span class="alert-success"> {{ ucfirst($loan['status']) }} </span></td>
                     @endif
-                    @if (($loan['status'] == 'dikembalikan') && ($loan['tanggal_dikembalikan'] >= $loan['tanggal_kembali']))
+                    @if (($loan['status'] == 'terlambat'))
                         <td><span class="alert-hayoyo"> Terlambat </span></td>
                     @endif
                     

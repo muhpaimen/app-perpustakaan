@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@pens.ac.id'],
             [
-                'name' => 'Admin Perpustakaan',
+                'name' => 'Bambang Sutrisno',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
             ]
